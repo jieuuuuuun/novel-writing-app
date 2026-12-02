@@ -16,11 +16,11 @@
   "iconUrl": "https://novel-writing-app-olive.vercel.app/icons/arcnote-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "C:\\Users\\qkdwl\\arcnote-release-v2.keystore",
+    "path": "./keystore/arcnote-release-v2.keystore",
     "alias": "arcnote"
   },
-  "appVersionName": "3",
-  "appVersionCode": 3,
+  "appVersionName": "4",
+  "appVersionCode": 4,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://novel-writing-app-olive.vercel.app/manifest.webmanifest",
@@ -42,5 +42,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "3"
+  "appVersion": "4"
 }
