@@ -1,12 +1,13 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages, type Messages } from "@/i18n/messages";
+import { type Messages } from "@/i18n/messages";
 import {
   createCharacter,
   deleteCharacter,
@@ -215,8 +216,7 @@ export default function CharacterSheetPage({
   characterId,
   mode = "create",
 }: CharacterSheetPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const router = useRouter();
   const numericWorkId = Number(workId);
   const numericCharacterId = Number(characterId);

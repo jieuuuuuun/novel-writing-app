@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages } from "@/i18n/messages";
+
 import { getWork, getWorks } from "@/lib/work-api";
 import { getWorldSetting, updateWorldSetting } from "@/lib/world-api";
 import type { Work } from "@/types/work";
@@ -87,8 +88,7 @@ function areCustomFieldsEqual(
 }
 
 export default function WorkWorldPage({ workId }: WorkWorldPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const worldCopy = copy.workspace.world;
   const numericWorkId = Number(workId);
   const isValidWorkId = Number.isInteger(numericWorkId) && numericWorkId > 0;

@@ -24,6 +24,39 @@
   line-height: 1.7;
 }
 
+.languageOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.languageOption {
+  min-height: 40px;
+  min-width: 108px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: #566052;
+  background: rgba(255, 255, 255, 0.42);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.languageOptionActive {
+  border-color: rgba(95, 109, 85, 0.55);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+}
+
 .accountList {
   display: grid;
   gap: 13px;
@@ -152,6 +185,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .languageOption:not(.languageOptionActive):hover,
   .secondaryButton:not(:disabled):hover,
   .ghostButton:not(:disabled):hover,
   .dangerButton:not(:disabled):hover,

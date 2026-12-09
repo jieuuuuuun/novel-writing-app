@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages, type Messages } from "@/i18n/messages";
+import { type Messages } from "@/i18n/messages";
 import { getCharacters } from "@/lib/character-api";
 import { getWork, getWorks } from "@/lib/work-api";
 import type { Character } from "@/types/character";
@@ -58,8 +59,7 @@ function NewCharacterCta({
 }
 
 export default function CharacterListPage({ workId }: CharacterListPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const numericWorkId = Number(workId);
   const isValidWorkId = Number.isInteger(numericWorkId) && numericWorkId > 0;
 

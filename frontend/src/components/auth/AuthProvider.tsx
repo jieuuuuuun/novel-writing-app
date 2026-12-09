@@ -9,13 +9,13 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { defaultLocale, getMessages } from "@/i18n/messages";
 import {
   AUTH_UNAUTHORIZED_EVENT,
   getCurrentUser,
   logout as requestLogout,
 } from "@/lib/auth-api";
 import type { AuthUser } from "@/types/auth";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import LoginScreen from "./LoginScreen";
 import styles from "./auth.module.css";
 
@@ -44,7 +44,7 @@ export function useAuth(): AuthContextValue {
 export default function AuthProvider({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const copy = getMessages(defaultLocale);
+  const { messages: copy } = useLocale();
   const pathname = usePathname();
   const router = useRouter();
   const isAppRoute =

@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages, type Messages } from "@/i18n/messages";
+import { type Messages } from "@/i18n/messages";
 import { getCharacters } from "@/lib/character-api";
 import { getRelations } from "@/lib/relation-api";
 import { getWork, getWorks } from "@/lib/work-api";
@@ -89,8 +90,7 @@ function RelationDirection({
 }
 
 export default function RelationListPage({ workId }: RelationListPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const numericWorkId = Number(workId);
   const isValidWorkId = Number.isInteger(numericWorkId) && numericWorkId > 0;
   const listCopy = copy.workspace.relationList;

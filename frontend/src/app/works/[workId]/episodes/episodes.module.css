@@ -197,17 +197,22 @@
   min-width: 0;
   display: grid;
   grid-template-columns:
-    58px minmax(200px, 1fr) minmax(145px, 0.28fr)
+    auto minmax(200px, 1fr) minmax(145px, 0.28fr)
     minmax(72px, 0.14fr);
   align-items: center;
   gap: 16px;
 }
 
 .episodeNumber {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 48px;
+  padding: 0 4px;
   color: #343a34;
   font-family: var(--font-serif);
   font-size: 14px;
   text-align: center;
+  white-space: nowrap;
 }
 
 .episodeIdentity {
@@ -474,20 +479,25 @@
   .episodeMainLink {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 11px;
   }
 
   .episodeNumber {
     grid-row: 1 / 3;
     align-self: start;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 34px;
     min-height: 34px;
+    padding: 0 8px;
     display: grid;
     place-items: center;
     border-radius: 5px;
     color: #596452;
     background: rgba(99, 111, 85, 0.1);
     font-size: 11px;
+    white-space: nowrap;
   }
 
   .episodeIdentity {

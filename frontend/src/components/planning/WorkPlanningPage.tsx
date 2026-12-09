@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages } from "@/i18n/messages";
+
 import { getPlanning, updatePlanning } from "@/lib/planning-api";
 import { getWork, getWorks } from "@/lib/work-api";
 import type {
@@ -93,8 +94,7 @@ function areCustomFieldsEqual(
 }
 
 export default function WorkPlanningPage({ workId }: WorkPlanningPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const numericWorkId = Number(workId);
   const isValidWorkId = Number.isInteger(numericWorkId) && numericWorkId > 0;
   const nextFieldKey = useRef(0);

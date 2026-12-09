@@ -56,6 +56,12 @@ const messages = {
       confirmCancel: "취소",
       confirmDelete: "계정 삭제",
       legalTitle: "서비스 정보",
+      languageTitle: "언어",
+      languageDescription:
+        "아크노트 화면 언어를 선택합니다. 작성한 작품 내용은 바뀌지 않습니다.",
+      languageKorean: "한국어",
+      languageEnglish: "English",
+      languageGroupLabel: "화면 언어",
     },
     legal: {
       backHome: "홈으로",
@@ -723,6 +729,12 @@ const messages = {
       confirmCancel: "Cancel",
       confirmDelete: "Delete account",
       legalTitle: "About the service",
+      languageTitle: "Language",
+      languageDescription:
+        "Choose the ArcNote interface language. Your writing content will not change.",
+      languageKorean: "한국어",
+      languageEnglish: "English",
+      languageGroupLabel: "Interface language",
     },
     legal: {
       backHome: "Home",
@@ -892,7 +904,7 @@ const messages = {
         viewAll: "View all",
         empty: "No episodes yet.",
         emptyDescription: "New episodes will appear here in writing order.",
-        episodeNumber: (sortOrder: number) => `Episode ${sortOrder}`,
+        episodeNumber: (sortOrder: number) => `Ep. ${sortOrder}`,
       },
       episodeList: {
         backToHome: "Back to work home",
@@ -1220,7 +1232,7 @@ const messages = {
         backToEpisodes: "Episodes",
         newEpisode: "Write new episode",
         editEpisode: "Edit episode",
-        episodeNumber: (sortOrder: number) => `Episode ${sortOrder}`,
+        episodeNumber: (sortOrder: number) => `Ep. ${sortOrder}`,
         episodeNumberLabel: "Episode number",
         episodeUnit: "",
         invalidEpisodeNumber: "Enter a positive whole number.",

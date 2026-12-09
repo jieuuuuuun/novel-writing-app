@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import LandingPage from "@/components/landing/LandingPage";
-import { defaultLocale, getMessages } from "@/i18n/messages";
+import { getRequestLocale } from "@/i18n/get-request-locale";
+import { getMessages } from "@/i18n/messages";
 
-const copy = getMessages(defaultLocale);
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = getMessages(await getRequestLocale());
 
-export const metadata: Metadata = {
-  title: copy.landing.metaTitle,
-  description: copy.landing.metaDescription,
-};
+  return {
+    title: copy.landing.metaTitle,
+    description: copy.landing.metaDescription,
+  };
+}
 
 export default function Home() {
   return <LandingPage />;

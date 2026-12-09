@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { defaultLocale, getMessages } from "@/i18n/messages";
 import {
   accountDeletionDocument,
   privacyDocument,
   termsDocument,
   type LegalDocument,
 } from "@/content/legal";
+import { getRequestLocale } from "@/i18n/get-request-locale";
+import { getMessages } from "@/i18n/messages";
 import styles from "./legal.module.css";
 
 interface LegalDocumentPageProps {
@@ -65,8 +66,10 @@ function renderDocument(document: LegalDocument) {
   );
 }
 
-export default function LegalDocumentPage({ kind }: LegalDocumentPageProps) {
-  const copy = getMessages(defaultLocale);
+export default async function LegalDocumentPage({
+  kind,
+}: LegalDocumentPageProps) {
+  const copy = getMessages(await getRequestLocale());
   const document = documents[kind];
 
   return (

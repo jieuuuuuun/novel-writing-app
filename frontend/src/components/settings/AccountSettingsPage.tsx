@@ -5,13 +5,19 @@ import Link from "next/link";
 import UserMenu from "@/components/auth/UserMenu";
 import { useAuth } from "@/components/auth/AuthProvider";
 import WorkSidebar from "@/components/work/WorkSidebar";
-import { defaultLocale, getMessages } from "@/i18n/messages";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import type { Locale } from "@/i18n/messages";
 import { deleteCurrentUser } from "@/lib/auth-api";
 import pageStyles from "@/app/page.module.css";
 import styles from "./settings.module.css";
 
+const languageOptions: Array<{ value: Locale; labelKey: "languageKorean" | "languageEnglish" }> = [
+  { value: "ko", labelKey: "languageKorean" },
+  { value: "en", labelKey: "languageEnglish" },
+];
+
 export default function AccountSettingsPage() {
-  const copy = getMessages(defaultLocale);
+  const { locale, messages: copy, setLocale } = useLocale();
   const { user, logout, endSession } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -128,6 +134,35 @@ export default function AccountSettingsPage() {
             <span className={pageStyles.eyebrow}>{copy.settings.eyebrow}</span>
             <h1>{copy.settings.title}</h1>
             <p>{copy.settings.description}</p>
+          </section>
+
+          <section className={styles.panel} aria-labelledby="language-heading">
+            <h2 id="language-heading">{copy.settings.languageTitle}</h2>
+            <p>{copy.settings.languageDescription}</p>
+            <div
+              className={styles.languageOptions}
+              role="radiogroup"
+              aria-label={copy.settings.languageGroupLabel}
+            >
+              {languageOptions.map((option) => {
+                const selected = locale === option.value;
+
+                return (
+                  <button
+                    key={option.value}
+                    className={`${styles.languageOption}${
+                      selected ? ` ${styles.languageOptionActive}` : ""
+                    }`}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setLocale(option.value)}
+                  >
+                    {copy.settings[option.labelKey]}
+                  </button>
+                );
+              })}
+            </div>
           </section>
 
           <section className={styles.panel} aria-labelledby="account-heading">

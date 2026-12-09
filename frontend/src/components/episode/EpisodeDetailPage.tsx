@@ -1,12 +1,9 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  defaultLocale,
-  getMessages,
-  type Locale,
-} from "@/i18n/messages";
+import { type Locale } from "@/i18n/messages";
 import UserMenu from "@/components/auth/UserMenu";
 import { getEpisode } from "@/lib/episode-api";
 import { getWork } from "@/lib/work-api";
@@ -33,8 +30,7 @@ export default function EpisodeDetailPage({
   workId,
   episodeId,
 }: EpisodeDetailPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const numericWorkId = Number(workId);
   const numericEpisodeId = Number(episodeId);
   const isValidRoute =

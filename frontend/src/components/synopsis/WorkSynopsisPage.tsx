@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages } from "@/i18n/messages";
+
 import {
   createSynopsis,
   deleteSynopsis,
@@ -102,8 +103,7 @@ function isSameForm(left: SynopsisFormState, right: SynopsisFormState) {
 }
 
 export default function WorkSynopsisPage({ workId }: WorkSynopsisPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const synopsisCopy = copy.workspace.synopsis;
   const numericWorkId = Number(workId);
   const isValidWorkId = Number.isInteger(numericWorkId) && numericWorkId > 0;

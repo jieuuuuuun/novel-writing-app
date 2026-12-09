@@ -1,12 +1,9 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import {
-  defaultLocale,
-  getMessages,
-  type Locale,
-} from "@/i18n/messages";
+import { type Locale } from "@/i18n/messages";
 import {
   deleteWork,
   getWorks,
@@ -43,8 +40,7 @@ function formatDate(value: string, locale: Locale) {
 }
 
 export default function WorkDashboard() {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   // API에서 받아 화면에 표시할 전체 작품 목록입니다.
   const [works, setWorks] = useState<Work[]>([]);
   // 최초 조회와 재시도 중 로딩 화면을 제어합니다.

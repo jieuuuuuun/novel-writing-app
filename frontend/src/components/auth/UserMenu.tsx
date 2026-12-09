@@ -1,25 +1,26 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { defaultLocale, getMessages } from "@/i18n/messages";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import type { Locale } from "@/i18n/messages";
 import { useAuth } from "./AuthProvider";
 import styles from "./auth.module.css";
 
-function getInitial(name: string, email: string): string {
+function getInitial(name: string, email: string, locale: Locale): string {
   const source = name.trim() || email.trim();
-  return Array.from(source)[0]?.toLocaleUpperCase(defaultLocale) ?? "?";
+  return Array.from(source)[0]?.toLocaleUpperCase(locale) ?? "?";
 }
 
 export default function UserMenu() {
-  const copy = getMessages(defaultLocale);
+  const { locale, messages: copy } = useLocale();
   const { user, logout } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState(false);
   const initial = useMemo(
-    () => (user ? getInitial(user.name, user.email) : "?"),
-    [user],
+    () => (user ? getInitial(user.name, user.email, locale) : "?"),
+    [locale, user],
   );
 
   useEffect(() => {

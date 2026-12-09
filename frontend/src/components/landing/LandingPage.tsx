@@ -2,10 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  defaultLocale,
-  getMessages,
-} from "@/i18n/messages";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import LandingCta from "./LandingCta";
 import LandingPreview from "./LandingPreview";
 import styles from "./landing.module.css";
@@ -13,7 +10,7 @@ import styles from "./landing.module.css";
 const featureIcons = ["▤", "✎", "☁"];
 
 export default function LandingPage() {
-  const copy = getMessages(defaultLocale);
+  const { messages: copy } = useLocale();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (

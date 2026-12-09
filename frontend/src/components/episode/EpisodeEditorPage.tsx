@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import {
   FormEvent,
@@ -8,11 +9,7 @@ import {
 } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
-import {
-  defaultLocale,
-  getMessages,
-  type Locale,
-} from "@/i18n/messages";
+import { type Locale } from "@/i18n/messages";
 import {
   getEpisode,
   getEpisodesByWork,
@@ -93,8 +90,7 @@ export default function EpisodeEditorPage({
   mode = "create",
   episodeId,
 }: EpisodeEditorPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const numericWorkId = Number(workId);
   const numericEpisodeId = Number(episodeId);
   const isValidWorkId =

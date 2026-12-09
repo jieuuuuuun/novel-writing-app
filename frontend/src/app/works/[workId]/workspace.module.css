@@ -639,7 +639,7 @@
 .recentEpisodes li > a {
   min-width: 0;
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 14px;
   min-height: 68px;
@@ -653,12 +653,17 @@
 .recentEpisodes li > a > span:first-child {
   display: grid;
   place-items: center;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 34px;
   min-height: 34px;
+  padding: 0 8px;
   border-radius: 5px;
   color: #596452;
   background: rgba(99, 111, 85, 0.1);
   font-size: 10px;
   font-weight: 750;
+  white-space: nowrap;
 }
 
 .recentEpisodes li > a > div {
@@ -1143,7 +1148,7 @@ a.quickLinkCard:focus-visible {
   }
 
   .recentEpisodes li > a {
-    grid-template-columns: 43px minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 11px;
     padding-inline: 13px;
   }

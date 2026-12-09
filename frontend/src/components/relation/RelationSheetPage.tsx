@@ -1,12 +1,13 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import UserMenu from "@/components/auth/UserMenu";
 import WorkSearch from "@/components/work/WorkSearch";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
-import { defaultLocale, getMessages, type Messages } from "@/i18n/messages";
+import { type Messages } from "@/i18n/messages";
 import { getCharacters } from "@/lib/character-api";
 import {
   createRelation,
@@ -118,8 +119,7 @@ export default function RelationSheetPage({
   relationId,
   mode = "create",
 }: RelationSheetPageProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const router = useRouter();
   const numericWorkId = Number(workId);
   const numericRelationId = Number(relationId);

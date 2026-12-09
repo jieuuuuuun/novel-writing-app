@@ -1,12 +1,9 @@
 "use client";
 
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
-  defaultLocale,
-  getMessages,
-  type Locale,
-} from "@/i18n/messages";
+import { type Locale } from "@/i18n/messages";
 import { getEpisodesByWork } from "@/lib/episode-api";
 import { getWork, getWorks, patchWork } from "@/lib/work-api";
 import type { Episode } from "@/types/episode";
@@ -35,8 +32,7 @@ function formatWorkspaceDate(value: string, locale: Locale) {
 }
 
 export default function WorkWorkspace({ workId }: WorkWorkspaceProps) {
-  const locale = defaultLocale;
-  const copy = getMessages(locale);
+  const { locale, messages: copy } = useLocale();
   const numericWorkId = Number(workId);
   const isValidWorkId = Number.isInteger(numericWorkId) && numericWorkId > 0;
 
