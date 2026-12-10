@@ -1,5 +1,6 @@
 .page {
   min-height: 100vh;
+  overflow-x: clip;
   color: var(--ink);
   background:
     radial-gradient(circle at 78% 8%, rgba(255, 255, 255, 0.72), transparent 28rem),
@@ -13,12 +14,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  flex-wrap: nowrap;
+  gap: 16px;
   min-height: 72px;
+  height: 72px;
   padding: 0 clamp(20px, 5vw, 72px);
   border-bottom: 1px solid var(--line);
   background: rgba(247, 244, 236, 0.92);
   backdrop-filter: blur(12px);
+  box-sizing: border-box;
 }
 
 .brand,
@@ -33,7 +37,10 @@
 }
 
 .brand {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 28px;
+  white-space: nowrap;
 }
 
 .leafMark {
@@ -88,7 +95,57 @@
 .headerActions {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 10px;
+}
+
+.headerCta {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.localeSwitch {
+  display: inline-flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.localeOption {
+  min-width: 52px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  color: #5d6259;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.localeOption:last-child {
+  border-right: 0;
+}
+
+.localeOptionActive {
+  color: #263127;
+  background: rgba(255, 255, 255, 0.88);
+  font-weight: 750;
+}
+
+.localeLabelShort {
+  display: none;
 }
 
 .menuButton {
@@ -111,6 +168,7 @@
   font: inherit;
   font-size: 13px;
   font-weight: 650;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background 160ms ease,
@@ -149,15 +207,19 @@
   margin-bottom: 18px;
   color: #8a8578;
   font-size: 13px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero h1 {
   white-space: pre-line;
   font-family: var(--font-serif);
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(32px, 5vw, 56px);
   font-weight: 650;
-  line-height: 1.28;
+  line-height: 1.32;
   letter-spacing: -0.045em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero p,
@@ -168,6 +230,8 @@
   color: var(--muted);
   font-size: 15px;
   line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero p {
@@ -544,11 +608,25 @@
   display: none;
 }
 
+.mobileWorksLink {
+  width: fit-content;
+  margin-top: 2px;
+  color: #485640;
+  font-size: 14px;
+  font-weight: 700;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .headerNav a:hover,
   .mobileNav a:hover,
+  .mobileWorksLink:hover,
   .footerLinks a:hover {
     color: #2e392e;
+  }
+
+  .localeOption:not(.localeOptionActive):hover {
+    color: #2e392e;
+    background: rgba(255, 255, 255, 0.72);
   }
 
   .cta:not(:disabled):hover,
@@ -560,13 +638,46 @@
 }
 
 @media (max-width: 860px) {
-  .headerNav {
+  .header {
+    gap: 12px;
+    min-height: 64px;
+    height: 64px;
+    padding-inline: 16px;
+  }
+
+  .headerNav,
+  .headerCta {
     display: none;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .headerActions {
+    gap: 8px;
+  }
+
+  .localeLabelFull {
+    display: none;
+  }
+
+  .localeLabelShort {
+    display: inline;
+  }
+
+  .localeOption {
+    min-width: 40px;
+    min-height: 34px;
+    padding-inline: 9px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
   }
 
   .menuButton {
     width: 36px;
     height: 36px;
+    flex: 0 0 auto;
     display: grid;
     align-content: center;
     gap: 4px;
@@ -585,9 +696,40 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 8px clamp(20px, 5vw, 72px) 18px;
+    padding: 8px 16px 18px;
     border-bottom: 1px solid var(--line);
     background: rgba(247, 244, 236, 0.96);
+  }
+
+  .hero {
+    width: min(760px, calc(100% - 32px));
+    padding-top: 48px;
+    padding-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 7.2vw, 36px);
+    line-height: 1.35;
+    letter-spacing: -0.035em;
+  }
+
+  .hero p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: normal;
+  }
+
+  .note {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .heroCta,
+  .bottomCta {
+    max-width: 100%;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .previewShell {
@@ -606,8 +748,7 @@
 
 @media (max-width: 640px) {
   .header {
-    min-height: 64px;
-    padding-inline: 16px;
+    padding-inline: 14px;
   }
 
   .footer {
@@ -624,21 +765,21 @@
   }
 
   .brand {
-    font-size: 23px;
-  }
-
-  .cta {
-    min-height: 38px;
-    padding-inline: 14px;
-    font-size: 12px;
+    font-size: 20px;
   }
 
   .hero {
-    padding-top: 48px;
+    width: calc(100% - 28px);
+    padding-top: 40px;
+  }
+
+  .eyebrow {
+    margin-bottom: 14px;
+    font-size: 12px;
   }
 
   .hero h1 {
-    font-size: 32px;
+    font-size: clamp(26px, 8vw, 32px);
   }
 
   .previewHeadingRow {
@@ -660,6 +801,21 @@
   .section,
   .bottomCtaWrap {
     padding-top: 56px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    font-size: 18px;
+  }
+
+  .localeOption {
+    min-width: 36px;
+    padding-inline: 7px;
+  }
+
+  .headerActions {
+    gap: 6px;
   }
 }
 

@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import LandingCta from "./LandingCta";
+import LandingLocaleSwitch from "./LandingLocaleSwitch";
 import LandingPreview from "./LandingPreview";
 import styles from "./landing.module.css";
 
@@ -11,6 +13,7 @@ const featureIcons = ["▤", "✎", "☁"];
 
 export default function LandingPage() {
   const { messages: copy } = useLocale();
+  const { authenticated } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -28,7 +31,10 @@ export default function LandingPage() {
         </nav>
 
         <div className={styles.headerActions}>
-          <LandingCta copy={copy.landing} />
+          <LandingLocaleSwitch />
+          <div className={styles.headerCta}>
+            <LandingCta copy={copy.landing} />
+          </div>
           <button
             className={styles.menuButton}
             type="button"
@@ -56,6 +62,15 @@ export default function LandingPage() {
           <a href="#faq" onClick={() => setIsMenuOpen(false)}>
             {copy.landing.navFaq}
           </a>
+          {authenticated ? (
+            <Link
+              className={styles.mobileWorksLink}
+              href="/works"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {copy.landing.goToWorks}
+            </Link>
+          ) : null}
         </nav>
       ) : null}
 

@@ -86,6 +86,8 @@
   font-weight: 650;
   letter-spacing: -0.045em;
   line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .article {
@@ -94,6 +96,7 @@
   margin-top: 22px;
   color: #3a3d37;
   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .effectiveDate {
@@ -177,6 +180,7 @@
 
   .brand {
     font-size: 24px;
+    white-space: nowrap;
   }
 
   .main {
@@ -190,7 +194,7 @@
   .intro,
   .article p,
   .article li {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.8;
   }
 }

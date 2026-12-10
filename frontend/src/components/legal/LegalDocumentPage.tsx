@@ -1,25 +1,18 @@
 import Link from "next/link";
 import {
-  accountDeletionDocument,
-  privacyDocument,
-  termsDocument,
+  getLegalDocument,
   type LegalDocument,
+  type LegalDocumentKind,
 } from "@/content/legal";
 import { getRequestLocale } from "@/i18n/get-request-locale";
-import { getMessages } from "@/i18n/messages";
+import { getMessages, type Messages } from "@/i18n/messages";
 import styles from "./legal.module.css";
 
 interface LegalDocumentPageProps {
-  kind: "privacy" | "terms" | "account-deletion";
+  kind: LegalDocumentKind;
 }
 
 const CONTACT_EMAIL = "jedevstudio1@gmail.com";
-
-const documents: Record<LegalDocumentPageProps["kind"], LegalDocument> = {
-  privacy: privacyDocument,
-  terms: termsDocument,
-  "account-deletion": accountDeletionDocument,
-};
 
 function renderText(text: string) {
   if (!text.includes(CONTACT_EMAIL)) {
@@ -38,12 +31,15 @@ function renderText(text: string) {
   );
 }
 
-function renderDocument(document: LegalDocument) {
+function renderDocument(
+  document: LegalDocument,
+  effectiveDateLabel: Messages["legal"]["effectiveDateLabel"],
+) {
   return (
     <article className={styles.article}>
       {document.effectiveDate ? (
         <p className={styles.effectiveDate}>
-          {`시행일 ${document.effectiveDate}`}
+          {`${effectiveDateLabel} ${document.effectiveDate}`}
         </p>
       ) : null}
       <p className={styles.intro}>{document.intro}</p>
@@ -69,8 +65,9 @@ function renderDocument(document: LegalDocument) {
 export default async function LegalDocumentPage({
   kind,
 }: LegalDocumentPageProps) {
-  const copy = getMessages(await getRequestLocale());
-  const document = documents[kind];
+  const locale = await getRequestLocale();
+  const copy = getMessages(locale);
+  const document = getLegalDocument(kind, locale);
 
   return (
     <div className={styles.page}>
@@ -85,7 +82,7 @@ export default async function LegalDocumentPage({
       </header>
       <main className={styles.main}>
         <h1>{document.title}</h1>
-        {renderDocument(document)}
+        {renderDocument(document, copy.legal.effectiveDateLabel)}
         <nav className={styles.docLinks} aria-label={copy.settings.legalTitle}>
           <Link href="/privacy">{copy.legal.privacyTitle}</Link>
           <Link href="/terms">{copy.legal.termsTitle}</Link>
