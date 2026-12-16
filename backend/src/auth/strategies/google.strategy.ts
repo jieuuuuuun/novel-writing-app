@@ -1,6 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, type Profile } from 'passport-google-oauth20';
+import { OAuthStateStore } from '../oauth-state.js';
 import type { GoogleUser } from '../types/authenticated-user.js';
 
 function requireEnvironment(name: string): string {
@@ -26,6 +27,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       clientSecret: requireEnvironment('GOOGLE_CLIENT_SECRET'),
       callbackURL: requireEnvironment('GOOGLE_CALLBACK_URL'),
       scope: ['profile', 'email'],
+      store: new OAuthStateStore(),
     });
   }
 

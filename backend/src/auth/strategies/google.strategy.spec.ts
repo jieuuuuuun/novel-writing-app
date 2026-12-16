@@ -1,5 +1,7 @@
 import { UnauthorizedException } from '@nestjs/common';
+import type { Request } from 'express';
 import type { Profile } from 'passport-google-oauth20';
+import { OAUTH_STATE_COOKIE, OAuthStateStore } from '../oauth-state.js';
 import { GoogleStrategy } from './google.strategy.js';
 
 describe('GoogleStrategy', () => {
@@ -56,5 +58,70 @@ describe('GoogleStrategy', () => {
         emails: [],
       } as Profile),
     ).toThrow(UnauthorizedException);
+  });
+
+  it('sends a signed state cookie and the same state to Google', () => {
+    process.env.JWT_SECRET = 'test-jwt-secret';
+    const cookies: Record<string, string> = {};
+    const response = {
+      cookie: vi.fn((name: string, value: string) => {
+        cookies[name] = value;
+      }),
+      clearCookie: vi.fn(),
+    };
+    const redirect = vi.fn();
+    const loginStrategy = new GoogleStrategy() as GoogleStrategy & {
+      redirect: (location: string) => void;
+      _stateStore: OAuthStateStore;
+    };
+    loginStrategy.redirect = redirect;
+
+    loginStrategy.authenticate(
+      { query: {}, res: response, cookies } as unknown as Request,
+      {},
+    );
+
+    expect(loginStrategy._stateStore).toBeInstanceOf(OAuthStateStore);
+    for (const path of ['/auth', '/api/auth']) {
+      expect(response.cookie).toHaveBeenCalledWith(
+        OAUTH_STATE_COOKIE,
+        expect.any(String),
+        expect.objectContaining({ httpOnly: true, sameSite: 'lax', path }),
+      );
+    }
+    const location = new URL(redirect.mock.calls[0][0] as string);
+    const state = location.searchParams.get('state');
+    expect(state).toBeTruthy();
+    expect(cookies[OAUTH_STATE_COOKIE]).toContain(`${state}.`);
+    expect(cookies[OAUTH_STATE_COOKIE]).not.toBe(state);
+  });
+
+  it('does not exchange the Google code when the callback state is invalid', () => {
+    process.env.JWT_SECRET = 'test-jwt-secret';
+    const fail = vi.fn();
+    const getOAuthAccessToken = vi.fn();
+    const callbackStrategy = new GoogleStrategy() as GoogleStrategy & {
+      fail: typeof fail;
+      error: () => void;
+      _oauth2: { getOAuthAccessToken: typeof getOAuthAccessToken };
+    };
+    callbackStrategy.fail = fail;
+    callbackStrategy.error = vi.fn();
+    callbackStrategy._oauth2.getOAuthAccessToken = getOAuthAccessToken;
+
+    callbackStrategy.authenticate(
+      {
+        query: { code: 'attacker-code', state: 'attacker-state' },
+        cookies: {},
+        res: { cookie: vi.fn(), clearCookie: vi.fn() },
+      } as unknown as Request,
+      {},
+    );
+
+    expect(fail).toHaveBeenCalledWith(
+      { message: '로그인 요청의 state를 확인할 수 없습니다.' },
+      403,
+    );
+    expect(getOAuthAccessToken).not.toHaveBeenCalled();
   });
 });
